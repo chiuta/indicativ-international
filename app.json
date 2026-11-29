@@ -16,7 +16,7 @@
     "indicativ-international.packs"
   ],
   "sizeBytes": 482840,
-  "sha256": "b536daf4c9e7c2d539a3b8e9605c469e3ea0d59b16b28b869bad52b72757695c",
+  "sha256": "48e295c072108d60522c3e3aad525b21cdbac5737d75ed8a5137a356f309bb6d",
   "csp": {
     "present": true,
     "directives": {
@@ -26,9 +26,9 @@
       "img-src": "'self' data:",
       "base-uri": "'none'",
       "form-action": "'none'",
+      "upgrade-insecure-requests": "''",
       "manifest-src": "'self'",
-      "worker-src": "'self'",
-      "upgrade-insecure-requests": "''"
+      "worker-src": "'self'"
     },
     "scriptInline": "hash",
     "connect": "'none'"
