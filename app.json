@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "indicativ-international",
   "name": "INDICATIV International — Amateur-radio exam question banks for every country, in one shared format",
-  "version": "0.2.2",
-  "updated": "2026-11-30",
+  "version": "0.2.1",
+  "updated": "2026-11-22",
   "description": "Amateur-radio exam question banks for every country, in one shared format",
   "egress": [],
   "permissions": [
@@ -16,7 +16,7 @@
     "indicativ-international.packs"
   ],
   "sizeBytes": 504720,
-  "sha256": "cf92e0c727adb6dbd97c163bd94a64ce7a84be713dd97586f5cad8d2b39545a2",
+  "sha256": "f89abf19bbef78281edb79f67f360e68eb9c536d7948b02a514531b428538b2d",
   "csp": {
     "present": true,
     "directives": {
@@ -26,9 +26,9 @@
       "img-src": "'self' data:",
       "base-uri": "'none'",
       "form-action": "'none'",
+      "upgrade-insecure-requests": "''",
       "manifest-src": "'self'",
-      "worker-src": "'self'",
-      "upgrade-insecure-requests": "''"
+      "worker-src": "'self'"
     },
     "scriptInline": "hash",
     "connect": "'none'"
