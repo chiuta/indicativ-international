@@ -260,7 +260,7 @@ test('șabloanele de pe GitHub trimit la ghiduri, la validator și la construcț
 });
 
 test('fișierele de proiect: licență MIT, codul de conduită în opt limbi, FUNDING, .gitignore, CNAME și fără dependențe', () => {
-  assert.match(read('LICENSE'), /MIT License/);
+  assert.match(read('LICENSE'), /Apache License/);
   for (const l of LANGS) assert.ok(exists('CODE_OF_CONDUCT' + sfx(l) + '.md'), 'CODE_OF_CONDUCT' + sfx(l));
   assert.ok(exists('.github/FUNDING.yml'));
   assert.match(read('.gitignore'), /node_modules/);

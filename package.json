@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Amateur-radio exam question banks for every country in one shared format, with a spaced-repetition trainer and an exam simulator.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "engines": {
     "node": ">=24"
   },
