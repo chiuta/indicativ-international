@@ -15,8 +15,8 @@
   "storageKeys": [
     "indicativ-international.packs"
   ],
-  "sizeBytes": 535578,
-  "sha256": "ff4e8fc30eef993e487585057346c28ab0e81f0f26b5d995dfe459d48a4f62e0",
+  "sizeBytes": 537193,
+  "sha256": "341279e97b1617069e023a9055d5c87bf0317a02e32543573ea660e21792b20d",
   "csp": {
     "present": true,
     "directives": {
