@@ -15,8 +15,8 @@
   "storageKeys": [
     "indicativ-international.packs"
   ],
-  "sizeBytes": 504720,
-  "sha256": "f89abf19bbef78281edb79f67f360e68eb9c536d7948b02a514531b428538b2d",
+  "sizeBytes": 535578,
+  "sha256": "ff4e8fc30eef993e487585057346c28ab0e81f0f26b5d995dfe459d48a4f62e0",
   "csp": {
     "present": true,
     "directives": {
@@ -55,18 +55,31 @@
       "store",
       "view",
       "a11y",
-      "share"
+      "share",
+      "quality"
     ]
   },
   "kit": {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "modules": [
       "core",
       "store",
       "view",
       "a11y",
-      "share"
+      "share",
+      "quality"
     ]
   },
-  "selfSerializing": false
+  "selfSerializing": false,
+  "quality": {
+    "scores": {
+      "perf": 83,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 92
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
 }
