@@ -15,13 +15,13 @@
   "storageKeys": [
     "indicativ-international.packs"
   ],
-  "sizeBytes": 539631,
-  "sha256": "8a3b82439045b9590bb0084c44218a350e4781c30b731a0b5a5a4792b0f35aee",
+  "sizeBytes": 539624,
+  "sha256": "9f419195399abcb004b2aaa82e4289f67221619a06596bdd4e3b78d22d7f0d42",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×7",
+      "script-src": "sha256×8",
       "style-src": "sha256×3",
       "img-src": "'self' data:",
       "base-uri": "'none'",
