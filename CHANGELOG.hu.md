@@ -6,6 +6,11 @@ Formátum: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](
 
 ## [Kiadatlan]
 
+## [0.3.1] - 2026-12-27
+
+- Repară: o filă veche nu mai rescrie progresul și pachetele adăugate în alta
+- fff-kit 1.8.5: a nagyítósáv már nem takar el vezérlőket; az importálás megszakítása és a szinkronizálás már nem veszít adatot.
+
 ## [0.3.0] - 2026-12-26
 
 ### Módosítva

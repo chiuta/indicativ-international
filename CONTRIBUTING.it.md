@@ -2,7 +2,7 @@
 
 [English](CONTRIBUTING.md) · [Română](CONTRIBUTING.ro.md) · [Français](CONTRIBUTING.fr.md) · **Italiano** · [Español](CONTRIBUTING.es.md) · [Português](CONTRIBUTING.pt.md) · [Deutsch](CONTRIBUTING.de.md) · [Magyar](CONTRIBUTING.hu.md)
 
-Versione: 0.3.0 · Ultimo aggiornamento: 2026-12-26
+Versione: 0.3.1 · Ultimo aggiornamento: 2026-12-27
 
 1. Fai un fork di questo repository.
 2. Copia `data/packs/example.json` in `data/packs/<id-del-tuo-pacchetto>.json` (il nome del file è l’id del pacchetto) e compilalo, oppure trasforma una tabella in un pacchetto con `node scripts/import_csv.mjs` (vedi `docs/contributor-guide.md`).
