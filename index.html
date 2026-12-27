@@ -3812,7 +3812,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
 <meta name="application-version" content="0.3.0">
 <meta name="last-updated" content="2026-12-26">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RB0/yUMidIgW8D0CgMVzwQ9hppG/jN+UN/9BaLGlHIY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-5U9+XOqgIhIqa44ZQVeuOYZ35zEYhNm2Cgo8V17pxyY=' 'sha256-YUg3jHGnUj/oimPw4BtoD5qym2T12tsc6R6l+QCBoX8=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-8+bDwZ0XFHTMJW8Oow8ushaGG2TEmYBfu4MP5F26Clc=' 'sha256-nAH4xxGioZWEvbQqDi55sHO0pH/0yKt8rVZ0Fh1qTfo=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'sha256-4sa4xDjNDCcI1ORqPz3+thRYwaicNl/8PioY2pRhkcE=' 'sha256-dT0Z9IFg4luQlDn3UQZTJIKn/RDdhUDsw6Qez5dpZxQ=' 'sha256-0y/j+tMM/bxlh1scwnw8nYSJJoLazyzQCAu1g/qn4BY='; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RB0/yUMidIgW8D0CgMVzwQ9hppG/jN+UN/9BaLGlHIY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-5U9+XOqgIhIqa44ZQVeuOYZ35zEYhNm2Cgo8V17pxyY=' 'sha256-YUg3jHGnUj/oimPw4BtoD5qym2T12tsc6R6l+QCBoX8=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-fYtJoJSzYb6nIsTXmCwC/l7HAwY1ydO5CiPOc+UP7gQ=' 'sha256-nAH4xxGioZWEvbQqDi55sHO0pH/0yKt8rVZ0Fh1qTfo=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'sha256-0y/j+tMM/bxlh1scwnw8nYSJJoLazyzQCAu1g/qn4BY=' 'sha256-4sa4xDjNDCcI1ORqPz3+thRYwaicNl/8PioY2pRhkcE=' 'sha256-dT0Z9IFg4luQlDn3UQZTJIKn/RDdhUDsw6Qez5dpZxQ='; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; manifest-src 'self'; worker-src 'self'">
 <title>INDICATIV International — Amateur-radio exam question banks for every country, in one shared format</title>
 <link rel="canonical" href="https://indicativ-international.chiuta.ro/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -4879,6 +4879,18 @@ function loadProgress() {
   S.last = cleanLast(isObj(raw) ? raw.last : null);
 }
 
+// altă filă a scris: recitim stocarea, ca să nu o rescriem cu o copie veche
+function onStorage(ev) {
+  if (ev.key !== null && [KEY_PACKS, KEY_PROG, KEY_RUN].indexOf(ev.key) < 0) return;
+  var last = S.last;
+  S = loadState(); rebuildViews(); loadProgress();
+  S.last = cleanLast(last);
+  var r = cleanRun(readJSON(KEY_RUN));
+  S.run = r ? r.run : null; V.xam = r ? r.xam : null;
+  if (V.sess && !viewOf(V.sess.pack)) V.sess = null;
+  render();
+}
+
 /* ---------- pornire ---------- */
 function boot() {
   if (booted) return;
@@ -4893,6 +4905,7 @@ function boot() {
   else saveRun();
   document.addEventListener('keydown', onKey);
   document.addEventListener('visibilitychange', tick);
+  window.addEventListener('storage', onStorage);
   if (S.run) {
     V.tab = 'exam';
     var rem = remainingMs(V.xam, Date.now());

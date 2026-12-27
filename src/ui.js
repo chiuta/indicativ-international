@@ -231,6 +231,18 @@ function loadProgress() {
   S.last = cleanLast(isObj(raw) ? raw.last : null);
 }
 
+// altă filă a scris: recitim stocarea, ca să nu o rescriem cu o copie veche
+function onStorage(ev) {
+  if (ev.key !== null && [KEY_PACKS, KEY_PROG, KEY_RUN].indexOf(ev.key) < 0) return;
+  var last = S.last;
+  S = loadState(); rebuildViews(); loadProgress();
+  S.last = cleanLast(last);
+  var r = cleanRun(readJSON(KEY_RUN));
+  S.run = r ? r.run : null; V.xam = r ? r.xam : null;
+  if (V.sess && !viewOf(V.sess.pack)) V.sess = null;
+  render();
+}
+
 /* ---------- pornire ---------- */
 function boot() {
   if (booted) return;
@@ -245,6 +257,7 @@ function boot() {
   else saveRun();
   document.addEventListener('keydown', onKey);
   document.addEventListener('visibilitychange', tick);
+  window.addEventListener('storage', onStorage);
   if (S.run) {
     V.tab = 'exam';
     var rem = remainingMs(V.xam, Date.now());
